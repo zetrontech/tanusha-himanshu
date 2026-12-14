@@ -254,7 +254,7 @@ let N = (a) => Math.round(100 * a) / 100,
 .aa-finger{position:absolute;left:50%;top:62%;width:${w(9)};height:${w(9)};filter:drop-shadow(0 2px 3px rgba(60,40,15,.45));animation:aa-rub 2.6s ease-in-out infinite}
 @keyframes aa-rub{0%,100%{transform:translate(-120%,0) rotate(-12deg)}25%{transform:translate(-10%,-38%) rotate(4deg)}50%{transform:translate(40%,6%) rotate(10deg)}75%{transform:translate(-40%,-20%) rotate(-4deg)}}
 .aa-flakes{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible}
-.aa-flake{position:absolute;clip-path:polygon(0 18%,100% 0,72% 100%);background:linear-gradient(135deg,#f8e7b4,#c49c56 60%,#8f6d38);animation:aa-flake 1.25s cubic-bezier(.2,.6,.4,1) forwards}
+.aa-flake{position:absolute;border-radius:80% 0 55% 50% / 55% 0 80% 50%;background:linear-gradient(135deg,#fff0f1,#f2bcc3 60%,#dc95a0);animation:aa-flake 1.25s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes aa-flake{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rz))}}
 .aa-foiltext{background:linear-gradient(100deg,#7d5f2e 0%,#b8935a 20%,#ecd6a2 36%,#a8834a 52%,#7d5f2e 68%,#c9a567 84%,#8a6a36 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:aa-foilsh 5s linear infinite}
 @keyframes aa-foilsh{from{background-position:120% 0}to{background-position:-110% 0}}
@@ -1055,6 +1055,8 @@ function an(a, e, t) {
   for (let a = 0; a < t; a += 8) for (let t = 0; t < e; t += 8) i[(a * e + t) * 4 + 3] > 60 && r++
   return r
 }
+const FLW =
+  typeof Image !== 'undefined' ? Object.assign(new Image(), { src: '/images/tanusha-himanshu/scratch-flowers.webp' }) : null
 function as({ onReveal: a }) {
   let e = (0, s.useRef)(null),
     t = (0, s.useRef)(null),
@@ -1080,56 +1082,24 @@ function as({ onReveal: a }) {
             (a.shadowBlur = 7 * i),
             (a.shadowOffsetY = 2 * i),
             ar(a, e, t, r),
-            (a.fillStyle = '#b8914f'),
+            (a.fillStyle = '#e9c7c4'),
             a.fill(),
             a.restore(),
             a.save(),
             ar(a, e, t, r),
             a.clip())
-          let n = a.createLinearGradient(0, 0, e, t)
-          ;([
-            [0, '#7d5f2e'],
-            [0.18, '#c9a567'],
-            [0.32, '#f3dfaa'],
-            [0.46, '#b48c4c'],
-            [0.6, '#8f6d38'],
-            [0.74, '#e2c68a'],
-            [0.88, '#a88246'],
-            [1, '#7a5a2a'],
-          ].forEach(([a, e]) => n.addColorStop(a, e)),
+          if (FLW && FLW.complete && FLW.naturalWidth) {
+            let n = Math.max(e / FLW.naturalWidth, t / FLW.naturalHeight),
+              s = FLW.naturalWidth * n,
+              o = FLW.naturalHeight * n
+            a.drawImage(FLW, (e - s) / 2, (t - o) / 2, s, o)
+          } else ((a.fillStyle = '#f3d6d6'), a.fillRect(0, 0, e, t))
+          let n = a.createRadialGradient(e / 2, t / 2, 0, e / 2, t / 2, 0.5 * Math.min(e, t))
+          ;(n.addColorStop(0, 'rgba(255,249,243,.82)'),
+            n.addColorStop(0.55, 'rgba(255,249,243,.55)'),
+            n.addColorStop(1, 'rgba(255,249,243,0)'),
             (a.fillStyle = n),
             a.fillRect(0, 0, e, t))
-          let s = z(71)
-          for (let r = 0; r < 560; r++) {
-            let r = s() * e,
-              n = s() * t,
-              o = (6 + 20 * s()) * i
-            ;(a.beginPath(),
-              a.moveTo(r, n),
-              a.lineTo(r + (s() - 0.2) * o, n + (s() - 0.5) * o * 0.7),
-              a.lineTo(r + (s() - 0.6) * o, n + s() * o * 0.8),
-              a.closePath(),
-              (a.fillStyle =
-                s() > 0.5
-                  ? `rgba(255,244,210,${(0.05 + 0.2 * s()).toFixed(3)})`
-                  : `rgba(92,62,20,${(0.05 + 0.15 * s()).toFixed(3)})`),
-              a.fill())
-          }
-          a.lineCap = 'round'
-          for (let r = 0; r < 150; r++) {
-            let n = s() * e,
-              o = s() * t,
-              l = r >= 90
-            ;(a.beginPath(), a.moveTo(n, o))
-            let c = 2 + Math.floor(3 * s())
-            for (let e = 0; e < c; e++)
-              ((n += (s() - 0.5) * 28 * i), (o += (s() - 0.5) * 18 * i), a.lineTo(n, o))
-            ;((a.strokeStyle = l
-              ? `rgba(255,246,220,${(0.25 + 0.3 * s()).toFixed(3)})`
-              : `rgba(96,66,24,${(0.16 + 0.22 * s()).toFixed(3)})`),
-              (a.lineWidth = (0.5 + 0.7 * s()) * i),
-              a.stroke())
-          }
           let o = a.createLinearGradient(0.1 * e, 0, 0.9 * e, t)
           ;(o.addColorStop(0, 'rgba(255,250,230,0)'),
             o.addColorStop(0.42, 'rgba(255,250,230,0)'),
@@ -1145,7 +1115,7 @@ function as({ onReveal: a }) {
             (a.lineWidth = +i),
             a.stroke(),
             ar(a, e, t, r + 9 * i),
-            (a.strokeStyle = 'rgba(95,65,25,.38)'),
+            (a.strokeStyle = 'rgba(160,124,69,.55)'),
             (a.lineWidth = +i),
             a.stroke(),
             ar(a, e, t, r),
@@ -1161,7 +1131,8 @@ function as({ onReveal: a }) {
     let a = () => {
       h.current.scratched || h.current.done || p()
     }
-    return (window.addEventListener('resize', a), () => window.removeEventListener('resize', a))
+    FLW && !FLW.complete && FLW.addEventListener('load', a)
+    return (window.addEventListener('resize', a), () => (window.removeEventListener('resize', a), FLW && FLW.removeEventListener('load', a)))
   }, [p])
   let f = (0, s.useCallback)((a, e, t, i, r, n) => {
       let s = Array.from({ length: t }, () => ({
@@ -1247,7 +1218,7 @@ function as({ onReveal: a }) {
     tabIndex: 0,
     'aria-label': o
       ? 'Sunday, 17 January 2027 at 8:00 PM'
-      : 'Scratch the gold to reveal the date — or press Enter',
+      : 'Scratch the flowers to reveal the date — or press Enter',
     onKeyDown: (a) => {
       o || ('Enter' !== a.key && ' ' !== a.key) || (a.preventDefault(), m())
     },
@@ -1991,7 +1962,7 @@ export default function () {
                       : (0, n.jsx)(O, {
                           size: 4,
                           delay: 1.1,
-                          children: 'Scratch the gold to reveal our day',
+                          children: 'Scratch the flowers to reveal our day',
                         }),
                   }),
                 ],
