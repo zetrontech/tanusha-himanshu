@@ -1,3 +1,5 @@
 node_modules
 dist
 .DS_Store
+# client photos are private: deployed to the site only, never committed
+public/images/tanusha-himanshu/photos/

@@ -20,11 +20,16 @@ let d = '3193076b-c594-45af-abee-50ac80c75c1d',
     floral: `${h}/floral.webp`,
     temple: `${h}/temple.webp`,
     ganeshaGold: `${h}/ganesha-gold.png`,
+    dateCard: `${h}/date-card.webp`,
+    coupleFull: `${h}/photos/couple-full.webp`,
+    couple1: `${h}/photos/couple-1.webp`,
+    couple2: `${h}/photos/couple-2.webp`,
+    couple3: `${h}/photos/couple-3.webp`,
   },
   f = '2027-01-17T20:00:00+05:30',
   m = Date.parse(f),
   g = {
-    title: 'Engagement — Tanusha & Himanshu',
+    title: 'Engagement — Tanusha with Dr. Himanshu',
     start: new Date(f),
     end: new Date('2027-01-17T23:00:00+05:30'),
     location: 'J9 Grand Palace, Jalandhar, Punjab',
@@ -201,6 +206,9 @@ let N = (a) => Math.round(100 * a) / 100,
 .aa-open .aa-flap{transform:rotateX(-172deg)}
 .aa-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .aa-face-back{transform:rotateX(180deg);background:linear-gradient(0deg,#e9dac6,#d8c4a8)}
+.aa-swipe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.aa-swipe::-webkit-scrollbar{display:none}
+.aa-swipe img{flex:0 0 100%;width:100%;display:block;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;user-select:none;-webkit-user-drag:none}
 .aa-cover-ganesha{display:block;width:${w(25)};height:auto;margin:0 auto ${w(3.2)};filter:drop-shadow(0 1px 1.5px rgba(90,60,20,.28))}
 .aa-lid-copy{position:absolute;left:50%;top:3.2%;transform:translateX(-50%);width:70%;text-align:center;transition:opacity .3s ease}
 .aa-break .aa-lid-copy{opacity:0}
@@ -893,26 +901,13 @@ function ai({ onBegin: a, onDone: e }) {
                     ...$(1.1),
                     fontFamily: j,
                     fontWeight: 300,
-                    fontSize: w(15),
+                    fontSize: w(18.5),
                     color: u,
                     margin: 0,
                     lineHeight: 1.05,
                     letterSpacing: '.04em',
                   },
-                  children: [
-                    'T',
-                    (0, n.jsx)('span', {
-                      style: {
-                        fontStyle: 'italic',
-                        fontSize: '.5em',
-                        color: b,
-                        margin: '0 .28em',
-                        verticalAlign: '.32em',
-                      },
-                      children: '&',
-                    }),
-                    'H',
-                  ],
+                  children: ['T', (0, n.jsx)('span', { style: { display: 'inline-block', width: '.22em' } }), 'H'],
                 }),
                 (0, n.jsx)('div', {
                   className: 'aa-cin',
@@ -1451,6 +1446,153 @@ function al() {
   })
 }
 
+function FD() {
+  let S = (a, e, t) => ({
+    fontFamily: j,
+    fontWeight: 500,
+    fontSize: w(a),
+    letterSpacing: `${e}em`,
+    paddingLeft: `${e}em`,
+    textTransform: 'uppercase',
+    color: t,
+    margin: 0,
+    lineHeight: 1.45,
+  })
+  return (0, n.jsxs)('div', {
+    className: 'aa-r',
+    role: 'img',
+    'aria-label': 'Sunday, 17 January 2027 at 8:00 PM',
+    style: {
+      ...$(0.6),
+      position: 'relative',
+      width: w(74),
+      height: w(81.8),
+      margin: `${w(1)} auto 0`,
+      borderRadius: w(2.4),
+      backgroundImage: `url('${p.dateCard}')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      border: '1px solid rgba(160,124,69,.6)',
+      boxShadow: '0 12px 28px rgba(120,90,50,.2)',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingTop: w(1.5),
+    },
+    children: [
+      (0, n.jsx)('div', {
+        'aria-hidden': !0,
+        style: { position: 'absolute', inset: w(2.2), border: '1px solid rgba(160,124,69,.45)', borderRadius: w(1.6), pointerEvents: 'none' },
+      }),
+      (0, n.jsx)('p', { style: S(3.6, 0.5, u), children: 'January' }),
+      (0, n.jsx)('p', {
+        className: 'aa-foiltext',
+        style: { fontFamily: j, fontWeight: 300, fontSize: w(19), lineHeight: 0.95, margin: `${w(0.4)} 0 ${w(0.2)}` },
+        children: '17',
+      }),
+      (0, n.jsx)('p', { style: S(3.6, 0.5, u), children: '2027' }),
+      (0, n.jsx)(G, { w: 11, gap: 1.8, animate: !1 }),
+      (0, n.jsx)('p', { style: S(3, 0.42, y), children: 'Sunday' }),
+      (0, n.jsx)('p', {
+        style: { fontFamily: j, fontWeight: 500, fontSize: w(5), letterSpacing: '.14em', paddingLeft: '.14em', color: u, margin: `${w(0.3)} 0 0` },
+        children: '8:00 PM',
+      }),
+    ],
+  })
+}
+function SW({ items: a, delay: d }) {
+  let r = (0, s.useRef)(null),
+    [t, i] = (0, s.useState)(0),
+    hold = (0, s.useRef)(0),
+    go = (e) => {
+      let el = r.current
+      el && el.scrollTo({ left: e * el.clientWidth, behavior: 'smooth' })
+    },
+    touch = () => {
+      hold.current = Date.now()
+    }
+  ;(0, s.useEffect)(() => {
+    let e = window.setInterval(() => {
+      let el = r.current
+      if (!el || document.hidden || Date.now() - hold.current < 4000) return
+      let o = Math.round(el.scrollLeft / Math.max(1, el.clientWidth))
+      go((o + 1) % a.length)
+    }, 2000)
+    return () => window.clearInterval(e)
+  }, [a.length])
+  return (0, n.jsxs)('div', {
+    className: 'aa-r',
+    style: { ...$(d), width: w(82), textAlign: 'center' },
+    children: [
+      (0, n.jsx)('div', {
+        style: {
+          padding: w(1.1),
+          borderRadius: w(2.2),
+          background: 'rgba(250,244,235,.78)',
+          border: '1px solid rgba(160,124,69,.65)',
+          boxShadow: '0 10px 26px rgba(120,90,50,.22)',
+        },
+        children: (0, n.jsx)('div', {
+          ref: r,
+          className: 'aa-swipe',
+          role: 'region',
+          'aria-label': 'Photo gallery, swipe for more',
+          onPointerDown: touch,
+          onTouchStart: touch,
+          onWheel: touch,
+          onScroll: (e) => {
+            let el = e.currentTarget
+            i(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)))
+          },
+          style: { borderRadius: w(1.1) },
+          children: a.map(([src, pos], e) =>
+            (0, n.jsx)(
+              'img',
+              {
+                src,
+                alt: `Tanusha and Himanshu, photo ${e + 1} of ${a.length}`,
+                draggable: !1,
+                loading: 'lazy',
+                style: { objectPosition: pos, height: w(110) },
+              },
+              e,
+            ),
+          ),
+        }),
+      }),
+      (0, n.jsx)('div', {
+        style: { display: 'flex', justifyContent: 'center', gap: w(2.2), marginTop: w(3) },
+        children: a.map((e, o) =>
+          (0, n.jsx)(
+            'button',
+            {
+              type: 'button',
+              'aria-label': `Show photo ${o + 1}`,
+              onClick: () => (touch(), go(o)),
+              style: {
+                width: o === t ? w(6) : w(2.2),
+                height: w(2.2),
+                padding: 0,
+                border: 'none',
+                borderRadius: 99,
+                background: o === t ? '#c48b86' : 'rgba(179,141,85,.45)',
+                transition: 'width .3s ease, background .3s ease',
+                cursor: 'pointer',
+              },
+            },
+            o,
+          ),
+        ),
+      }),
+      (0, n.jsx)('p', {
+        style: { fontFamily: j, fontStyle: 'italic', fontSize: w(3.6), color: y, margin: `${w(1.6)} 0 0` },
+        children: 'Swipe for more  ‹ ›',
+      }),
+    ],
+  })
+}
+
 function PH({ src: a, pos: e, w: t, h: i, delay: r, radius: o, inner: i2, caption: l }) {
   return (0, n.jsxs)('div', {
     className: 'aa-r',
@@ -1655,16 +1797,13 @@ function af({ delay: a }) {
           paddingTop: w(2),
           fontFamily: j,
           fontWeight: 300,
-          fontSize: w(8.4),
+          fontSize: w(10.4),
           color: u,
           letterSpacing: '.04em',
         },
         children: [
           'T',
-          (0, n.jsx)('span', {
-            style: { fontStyle: 'italic', fontSize: '.55em', color: b, margin: '0 .22em' },
-            children: '&',
-          }),
+          (0, n.jsx)('span', { style: { display: 'inline-block', width: '.2em' } }),
           'H',
         ],
       }),
@@ -1674,7 +1813,7 @@ function af({ delay: a }) {
 export const WEDDING_ID = d
 export default function () {
   let [a, e] = (0, s.useState)(!1),
-    [t, i] = (0, s.useState)(!1)
+    [t, i] = (0, s.useState)(!0)
   ;((0, s.useEffect)(() => {
     if (a) return
     ;((document.body.scrollTop = 0), (document.documentElement.scrollTop = 0))
@@ -1725,7 +1864,7 @@ export default function () {
     }, []),
     d = (0, s.useCallback)(() => e(!0), [])
   return (0, n.jsx)(o.default, {
-    src: '/audio/Thousand_years_instrument.mp3',
+    src: '/audio/o-maahi.mp3',
     children: (0, n.jsxs)('div', {
       className: 'aa-root',
       children: [
@@ -1764,7 +1903,7 @@ export default function () {
                   }),
                   (0, n.jsx)('div', { style: { height: w(3) } }),
                   (0, n.jsx)(H, { text: 'Tanusha', size: 7.2, delay: 2.5 }),
-                  (0, n.jsx)(X, { size: 9, delay: 3.2, style: { margin: `${w(0.2)} 0` }, children: 'and' }),
+                  (0, n.jsx)(X, { size: 9, delay: 3.2, style: { margin: `${w(0.2)} 0` }, children: 'with' }),
                   (0, n.jsx)(H, { text: 'Dr. Himanshu', size: 7.2, delay: 3.6 }),
                   (0, n.jsx)('div', { style: { height: w(3.4) } }),
                   (0, n.jsxs)(B, {
@@ -1787,6 +1926,22 @@ export default function () {
               }),
             }),
             (0, n.jsx)(q, {
+              id: 'aa-couple',
+              art: p.floral,
+              label: 'The couple',
+              children: (0, n.jsxs)(J, {
+                top: 11,
+                bottom: 9,
+                wash: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.1, children: 'Two Hearts' }),
+                  (0, n.jsx)(X, { size: 8.6, delay: 0.4, children: 'One Journey' }),
+                  (0, n.jsx)(G, { w: 14, delay: 0.8, gap: 2.4 }),
+                  (0, n.jsx)(PH, { src: p.coupleFull, pos: 'center 40%', w: 60, h: 88, delay: 1, radius: `${w(30.0)} ${w(30.0)} ${w(1.6)} ${w(1.6)}`, inner: `${w(28.9)} ${w(28.9)} ${w(0.5)} ${w(0.5)}`, caption: 'Tanusha with Dr. Himanshu' }),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
               id: 'aa-date',
               art: p.foil,
               overlays: (0, n.jsx)(U, {}),
@@ -1798,7 +1953,7 @@ export default function () {
                 children: [
                   (0, n.jsx)(B, { size: 3, track: 0.46, color: x, delay: 0.1, children: 'The Engagement' }),
                   (0, n.jsx)(G, { w: 16, delay: 0.4, gap: 2.6 }),
-                  (0, n.jsx)(as, { onReveal: () => i(!0) }),
+                  (0, n.jsx)(FD, {}),
                   (0, n.jsx)('div', {
                     style: {
                       minHeight: w(25),
@@ -1876,6 +2031,30 @@ export default function () {
                     className: 'aa-pill aa-r',
                     style: { ...$(2.4), marginTop: w(4.6) },
                     children: [(0, n.jsx)(V, { size: w(3.6) }), 'View on map'],
+                  }),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
+              id: 'aa-moments',
+              art: p.floral,
+              flip: 'y',
+              label: 'Moments',
+              children: (0, n.jsxs)(J, {
+                top: 12,
+                bottom: 10,
+                wash: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.1, children: 'Our Beautiful' }),
+                  (0, n.jsx)(X, { size: 8.6, delay: 0.4, children: 'Moments' }),
+                  (0, n.jsx)(G, { w: 14, delay: 0.8, gap: 2.4 }),
+                  (0, n.jsx)(SW, {
+                    delay: 1,
+                    items: [
+                      [p.couple1, '54% center'],
+                      [p.couple2, 'center 12%'],
+                      [p.couple3, 'center 12%'],
+                    ],
                   }),
                 ],
               }),
@@ -1965,7 +2144,7 @@ export default function () {
                     ],
                   }),
                   (0, n.jsx)(G, { w: 14, delay: 1.9, gap: 3 }),
-                  (0, n.jsx)(X, { size: 10, delay: 2.2, children: 'Tanusha & Himanshu' }),
+                  (0, n.jsxs)(X, { size: 9.4, delay: 2.2, style: { lineHeight: 1.25 }, children: ['Tanusha', (0, n.jsx)('br', {}), 'with Dr. Himanshu'] }),
                   (0, n.jsx)(B, {
                     size: 2.6,
                     track: 0.46,
