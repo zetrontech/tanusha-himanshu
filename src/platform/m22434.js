@@ -238,7 +238,8 @@ let N = (a) => Math.round(100 * a) / 100,
 
 /* Scratch-off date */
 .aa-scratch:focus-visible{outline:1px dashed ${b};outline-offset:10px}
-.aa-scratch{position:relative;width:${w(64)};height:${w(58)};margin:${w(1)} auto 0;outline:none}
+.aa-scratch{position:relative;width:${w(74)};height:${w(81.8)};margin:${w(1)} auto 0;outline:none;border-radius:${w(2.4)};background:url('${p.dateCard}') center/cover;border:1px solid rgba(160,124,69,.6);box-shadow:0 12px 28px rgba(120,90,50,.2)}
+.aa-scratch-frame{position:absolute;inset:${w(2.2)};border:1px solid rgba(160,124,69,.45);border-radius:${w(1.6)};pointer-events:none}
 .aa-dateblock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .aa-dateblock.on{animation:aa-datepop 1.5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes aa-datepop{0%{transform:scale(.94)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
@@ -1251,30 +1252,32 @@ function as({ onReveal: a }) {
       o || ('Enter' !== a.key && ' ' !== a.key) || (a.preventDefault(), m())
     },
     children: [
+      (0, n.jsx)('div', { className: 'aa-scratch-frame', 'aria-hidden': !0 }),
       (0, n.jsxs)('div', {
         className: `aa-dateblock${o ? ' on' : ''}`,
         'aria-hidden': !o,
+        style: { paddingTop: w(1.5) },
         children: [
-          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: 'January' }),
+          (0, n.jsx)('p', { style: S(3.6, 0.5, u), children: 'January' }),
           (0, n.jsx)('p', {
             className: 'aa-foiltext',
             style: {
               fontFamily: j,
               fontWeight: 300,
-              fontSize: w(24),
+              fontSize: w(19),
               lineHeight: 0.95,
               margin: `${w(0.4)} 0 ${w(0.2)}`,
             },
             children: '17',
           }),
-          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: '2027' }),
+          (0, n.jsx)('p', { style: S(3.6, 0.5, u), children: '2027' }),
           (0, n.jsx)(G, { w: 11, gap: 1.8, animate: !1 }),
           (0, n.jsx)('p', { style: S(3, 0.42, y), children: 'Sunday' }),
           (0, n.jsx)('p', {
             style: {
               fontFamily: j,
               fontWeight: 500,
-              fontSize: w(5.4),
+              fontSize: w(5),
               letterSpacing: '.14em',
               paddingLeft: '.14em',
               color: u,
@@ -1282,7 +1285,6 @@ function as({ onReveal: a }) {
             },
             children: '8:00 PM',
           }),
-          (0, n.jsx)('p', { style: { ...S(2.8, 0.42, y), marginTop: w(0.6) }, children: 'Onwards' }),
         ],
       }),
       (0, n.jsx)('canvas', {
@@ -1813,7 +1815,7 @@ function af({ delay: a }) {
 export const WEDDING_ID = d
 export default function () {
   let [a, e] = (0, s.useState)(!1),
-    [t, i] = (0, s.useState)(!0)
+    [t, i] = (0, s.useState)(!1)
   ;((0, s.useEffect)(() => {
     if (a) return
     ;((document.body.scrollTop = 0), (document.documentElement.scrollTop = 0))
@@ -1953,7 +1955,7 @@ export default function () {
                 children: [
                   (0, n.jsx)(B, { size: 3, track: 0.46, color: x, delay: 0.1, children: 'The Engagement' }),
                   (0, n.jsx)(G, { w: 16, delay: 0.4, gap: 2.6 }),
-                  (0, n.jsx)(FD, {}),
+                  (0, n.jsx)(as, { onReveal: () => i(!0) }),
                   (0, n.jsx)('div', {
                     style: {
                       minHeight: w(25),
