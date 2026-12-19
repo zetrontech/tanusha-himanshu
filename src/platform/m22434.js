@@ -4,6 +4,7 @@ import * as __m86297 from './m86297.js'
 import * as __m59255 from './m59255.js'
 import * as __m69872 from './m69872.js'
 import Credit from '../Credit.jsx'
+import { RSVP_WHATSAPP } from '../data.js'
 ;('use strict')
 let e, t, i, r
 var n = __m43476,
@@ -209,6 +210,25 @@ let N = (a) => Math.round(100 * a) / 100,
 .aa-swipe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .aa-swipe::-webkit-scrollbar{display:none}
 .aa-swipe img{flex:0 0 100%;width:100%;display:block;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;user-select:none;-webkit-user-drag:none}
+/* RSVP */
+.aa-lbl{font-family:${j};font-weight:600;font-size:${w(3.1)};letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;color:${x};margin:0 0 ${w(1.2)}}
+.aa-input{width:100%;border:0;border-bottom:1px solid rgba(160,124,69,.7);background:transparent;text-align:center;font-family:${j};font-weight:500;font-size:max(16px,${w(4.6)});color:${u};padding:${w(1.2)} 0;outline:none;border-radius:0;transition:border-color .25s}
+.aa-input::placeholder{color:rgba(107,86,70,.55);font-style:italic;font-weight:400}
+.aa-input:focus{border-bottom-color:${x}}
+.aa-wish{resize:none;font-size:max(16px,${w(4)});line-height:1.45;font-family:${j};font-style:normal}
+.aa-choice{flex:1;padding:${w(2.2)} 0;border:1px solid rgba(160,124,69,.7);border-radius:999px;background:rgba(250,244,235,.6);font-family:${j};font-weight:500;font-size:${w(2.9)};letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:${u};cursor:pointer;transition:all .3s cubic-bezier(.3,1.4,.5,1)}
+.aa-choice.on{background:linear-gradient(135deg,#8d6b35,#b8935a);color:#fff9ee;border-color:transparent;transform:scale(1.04);box-shadow:0 6px 16px rgba(120,90,50,.28)}
+.aa-step{width:${w(9)};height:${w(9)};border-radius:50%;border:1px solid rgba(160,124,69,.7);background:rgba(250,244,235,.6);color:${x};font-family:${j};font-size:${w(5)};line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.aa-step:active{transform:scale(.9)}
+.aa-step:disabled{opacity:.35;cursor:default}
+.aa-grow{animation:aa-grow .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes aa-grow{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.aa-send{background:linear-gradient(135deg,#8d6b35,#b8935a);color:#fff9ee;border-color:transparent;box-shadow:0 8px 20px rgba(120,90,50,.26)}
+.aa-send:hover{background:linear-gradient(135deg,#7d5f2e,#a8834a)}
+.aa-send:disabled{opacity:.7;cursor:progress}
+.aa-burst{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none}
+.aa-burst span{position:absolute;width:${w(3)};height:${w(4.2)};animation:aa-burst 1.6s cubic-bezier(.15,.7,.3,1) var(--dl) forwards;opacity:0}
+@keyframes aa-burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rz))}}
 .aa-cover-ganesha{display:block;width:${w(25)};height:auto;margin:0 auto ${w(3.2)};filter:drop-shadow(0 1px 1.5px rgba(90,60,20,.28))}
 .aa-lid-copy{position:absolute;left:50%;top:3.2%;transform:translateX(-50%);width:70%;text-align:center;transition:opacity .3s ease}
 .aa-break .aa-lid-copy{opacity:0}
@@ -1566,6 +1586,286 @@ function SW({ items: a, delay: d }) {
   })
 }
 
+let ac =
+  ((i = z(23)),
+  Array.from({ length: 22 }, (a, e) => {
+    let t = (e / 22) * Math.PI * 2 + 0.4 * i(),
+      r = 70 + 90 * i()
+    return {
+      dx: Math.round(Math.cos(t) * r),
+      dy: Math.round(Math.sin(t) * r * 0.8 + 40),
+      rz: Math.round((i() - 0.5) * 540),
+      dl: N(0.15 * i()),
+      tone: e % I.length,
+    }
+  }))
+function ad() {
+  let [a, e] = (0, s.useState)(''),
+    [t, i] = (0, s.useState)(null),
+    [r, o] = (0, s.useState)(1),
+    [l, c] = (0, s.useState)('idle'),
+    [h, p] = (0, s.useState)(''),
+    [wi, sw] = (0, s.useState)('')
+  async function f(e) {
+    if ((e.preventDefault(), 'sending' !== l)) {
+      if (!a.trim()) return void p('Please enter your name.')
+      if (null === t) return void p('Please let us know if you can attend.')
+      ;(p(''), c('sending'))
+      try {
+        let wish = wi.trim().replace(/\s+/g, ' '),
+          msg = [
+            '*RSVP - Engagement of Tanusha with Dr. Himanshu*',
+            '17 January 2027, Janpath Palace, Hardo Khanpur',
+            '',
+            `Name: ${a.trim()}`,
+            t ? `Attending: Yes (${r} ${1 === r ? 'person' : 'people'})` : 'Attending: Sorry, I will not be able to attend',
+            wish ? `Wishes: ${wish}` : '',
+          ]
+            .filter((a, e) => a || e === 2)
+            .join('\n'),
+          to = String(RSVP_WHATSAPP || '').replace(/\D/g, '')
+        ;(window.open(
+          `https://api.whatsapp.com/send?${to ? `phone=${to}&` : ''}text=${encodeURIComponent(msg)}`,
+          '_blank',
+          'noopener',
+        ),
+          c('done'))
+      } catch {
+        ;(p('Network error — please check your connection and try again.'), c('idle'))
+      }
+    }
+  }
+  if ('done' === l) {
+    let e = a.trim().split(/\s+/)[0]
+    return (0, n.jsxs)('div', {
+      style: { position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' },
+      children: [
+        (0, n.jsx)('div', {
+          className: 'aa-burst',
+          'aria-hidden': !0,
+          children: ac.map((a, e) =>
+            (0, n.jsx)(
+              'span',
+              {
+                style: { '--dx': `${a.dx}px`, '--dy': `${a.dy}px`, '--rz': `${a.rz}deg`, '--dl': `${a.dl}s` },
+                children: (0, n.jsx)(Z, { tone: a.tone, id: `aa-bp-${e}` }),
+              },
+              e,
+            ),
+          ),
+        }),
+        (0, n.jsx)('svg', {
+          viewBox: '0 0 40 36',
+          style: { width: w(12), height: w(11) },
+          'aria-hidden': !0,
+          children: (0, n.jsx)('path', {
+            d: 'M20 33C9 25 3 19 3 11.5 3 6.8 6.8 3 11.4 3c3.4 0 6.3 2 8.6 5.2C22.3 5 25.2 3 28.6 3 33.2 3 37 6.8 37 11.5 37 19 31 25 20 33Z',
+            fill: 'none',
+            stroke: b,
+            strokeWidth: '1.6',
+            pathLength: 1,
+            style: { strokeDasharray: 1, strokeDashoffset: 1, animation: 'aa-path 1.6s ease .1s forwards' },
+          }),
+        }),
+        (0, n.jsx)('p', {
+          style: {
+            fontFamily: k,
+            fontSize: w(10),
+            color: b,
+            margin: `${w(1)} 0 0`,
+            lineHeight: 1.2,
+            animation: 'aa-wipe 1.6s ease .5s both',
+          },
+          children: 'Thank you',
+        }),
+        (0, n.jsxs)('p', {
+          style: {
+            fontFamily: j,
+            fontStyle: 'italic',
+            fontSize: w(4.5),
+            color: u,
+            margin: `${w(1.4)} 0 0`,
+            lineHeight: 1.55,
+            animation: 'aa-rise 1s ease 1.1s both',
+          },
+          children: [
+            e,
+            ', ',
+            t
+              ? 'we can’t wait to celebrate with you!'
+              : 'you will be missed — thank you for letting us know.',
+          ],
+        }),
+        (0, n.jsx)('p', {
+          className: 'aa-lbl',
+          style: { marginTop: w(3), animation: 'aa-rise 1s ease 1.5s both' },
+          children: 'Your response has been sent',
+        }),
+      ],
+    })
+  }
+  return (0, n.jsxs)('form', {
+    onSubmit: f,
+    noValidate: !0,
+    style: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' },
+    children: [
+      (0, n.jsxs)('div', {
+        className: 'aa-r',
+        style: { ...$(1.6), width: w(66) },
+        children: [
+          (0, n.jsx)('label', {
+            className: 'aa-lbl',
+            htmlFor: 'aa-name',
+            style: { display: 'block' },
+            children: 'Your name',
+          }),
+          (0, n.jsx)('input', {
+            id: 'aa-name',
+            className: 'aa-input',
+            value: a,
+            maxLength: 100,
+            autoComplete: 'name',
+            placeholder: 'Full name',
+            onChange: (a) => {
+              ;(e(a.target.value), h && p(''))
+            },
+          }),
+        ],
+      }),
+      (0, n.jsxs)('div', {
+        className: 'aa-r',
+        style: { ...$(1.8), width: w(66), marginTop: w(3.6) },
+        children: [
+          (0, n.jsx)('p', { className: 'aa-lbl', children: 'Will you attend?' }),
+          (0, n.jsxs)('div', {
+            style: { display: 'flex', gap: w(3) },
+            role: 'group',
+            'aria-label': 'Will you attend?',
+            children: [
+              (0, n.jsxs)('button', {
+                type: 'button',
+                className: `aa-choice${!0 === t ? ' on' : ''}`,
+                'aria-pressed': !0 === t,
+                onClick: () => {
+                  ;(i(!0), h && p(''))
+                },
+                children: [!0 === t ? '♥ ' : '', 'Yes'],
+              }),
+              (0, n.jsx)('button', {
+                type: 'button',
+                className: `aa-choice${!1 === t ? ' on' : ''}`,
+                'aria-pressed': !1 === t,
+                onClick: () => {
+                  ;(i(!1), h && p(''))
+                },
+                children: 'No',
+              }),
+            ],
+          }),
+        ],
+      }),
+      !0 === t &&
+        (0, n.jsxs)('div', {
+          className: 'aa-grow',
+          style: { width: w(66), marginTop: w(3.4) },
+          children: [
+            (0, n.jsx)('p', { className: 'aa-lbl', children: 'Number of people' }),
+            (0, n.jsxs)('div', {
+              style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: w(5) },
+              children: [
+                (0, n.jsx)('button', {
+                  type: 'button',
+                  className: 'aa-step',
+                  'aria-label': 'Fewer people',
+                  disabled: r <= 1,
+                  onClick: () => o((a) => Math.max(1, a - 1)),
+                  children: '−',
+                }),
+                (0, n.jsx)(
+                  'span',
+                  {
+                    className: 'aa-tick',
+                    'aria-live': 'polite',
+                    style: {
+                      fontFamily: j,
+                      fontWeight: 500,
+                      fontSize: w(7),
+                      color: u,
+                      minWidth: w(8),
+                      textAlign: 'center',
+                    },
+                    children: r,
+                  },
+                  r,
+                ),
+                (0, n.jsx)('button', {
+                  type: 'button',
+                  className: 'aa-step',
+                  'aria-label': 'More people',
+                  disabled: r >= 10,
+                  onClick: () => o((a) => Math.min(10, a + 1)),
+                  children: '+',
+                }),
+              ],
+            }),
+          ],
+        }),
+      (0, n.jsxs)('div', {
+        className: 'aa-r',
+        style: { ...$(2), width: w(66), marginTop: w(3.6) },
+        children: [
+          (0, n.jsx)('label', {
+            className: 'aa-lbl',
+            htmlFor: 'aa-wish',
+            style: { display: 'block' },
+            children: 'Your wishes',
+          }),
+          (0, n.jsx)('textarea', {
+            id: 'aa-wish',
+            className: 'aa-input aa-wish',
+            value: wi,
+            maxLength: 500,
+            rows: 2,
+            placeholder: 'A few words for the couple (optional)',
+            onChange: (a) => sw(a.target.value),
+          }),
+        ],
+      }),
+      h &&
+        (0, n.jsx)('p', {
+          role: 'alert',
+          style: {
+            fontFamily: j,
+            fontStyle: 'italic',
+            fontSize: w(3.6),
+            color: '#9a4a3e',
+            margin: `${w(2.6)} 0 0`,
+          },
+          children: h,
+        }),
+      (0, n.jsxs)('button', {
+        type: 'submit',
+        className: 'aa-pill aa-send aa-r',
+        disabled: 'sending' === l,
+        style: { ...$(2.2), marginTop: w(4.4), fontSize: w(2.55), letterSpacing: '.26em' },
+        children: [
+          (0, n.jsx)('svg', {
+            viewBox: '0 0 24 24',
+            style: { width: w(4.4), height: w(4.4), flex: 'none' },
+            'aria-hidden': !0,
+            children: (0, n.jsx)('path', {
+              fill: 'none',
+              stroke: 'currentColor',
+              strokeWidth: '1.4',
+              d: 'M3.5 6.5h17v11h-17z M3.5 6.8l8.5 6.4 8.5-6.4',
+            }),
+          }),
+          'sending' === l ? 'Sending…' : 'Respond to the invitation',
+        ],
+      }),
+    ],
+  })
+}
 function PH({ src: a, pos: e, w: t, h: i, delay: r, radius: o, inner: i2, caption: l }) {
   return (0, n.jsxs)('div', {
     className: 'aa-r',
@@ -2090,6 +2390,35 @@ export default function () {
                     ),
                   }),
                   ],
+              }),
+            }),
+            (0, n.jsx)(q, {
+              id: 'aa-rsvp',
+              art: p.floral,
+              flip: 'x',
+              label: 'RSVP',
+              children: (0, n.jsxs)(J, {
+                top: 17,
+                bottom: 9,
+                wash: !0,
+                start: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.1, children: 'Kindly' }),
+                  (0, n.jsx)(H, { text: 'RSVP', size: 12, weight: 300, track: 0.34, delay: 0.3, step: 0.1 }),
+                  (0, n.jsx)(G, { w: 14, delay: 0.9, gap: 2.4 }),
+                  (0, n.jsxs)(O, {
+                    size: 4.2,
+                    delay: 1.2,
+                    color: u,
+                    children: [
+                      'Let us know if you can join us,',
+                      (0, n.jsx)('br', {}),
+                      'and send your wishes to the couple.',
+                    ],
+                  }),
+                  (0, n.jsx)('div', { style: { height: w(3) } }),
+                  (0, n.jsx)(ad, {}),
+                ],
               }),
             }),
             (0, n.jsx)(c.ScrollIndicatorMarker, {}),
